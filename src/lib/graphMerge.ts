@@ -14,9 +14,8 @@ export function mergeGraph(existingNodes:Concept[],existingEdges:Edge[],result:L
  });
  const ids=new Set(nodes.map(node=>node.id));
  const fresh=result.nodes.filter(node=>{if(blockedNodes.has(node.id)||ids.has(node.id))return false;ids.add(node.id);return true;});
- const positions=layout(nodes,fresh.length);
- fresh.forEach((node,index)=>nodes.push({
-  id:node.id,type:'concept',position:positions[index],data:{
+ fresh.forEach(node=>nodes.push({
+  id:node.id,type:'concept',position:{x:0,y:0},data:{
    label:node.label,summary:node.summary,quote:node.quote,...(node.focus?{focus:node.focus}:{}),
    firstSeenMessageId:node.evidence?.source==='user'?(userMessageId??messageId):messageId,
    ...(node.evidence?{evidence:{...node.evidence,messageId:node.evidence.source==='user'?userMessageId:messageId,...(sessionId?{sessionId}:{})}}:{}),
@@ -37,5 +36,9 @@ export function mergeGraph(existingNodes:Concept[],existingEdges:Edge[],result:L
    ...(edge.evidence?{evidence:{...edge.evidence,messageId:edge.evidence.source==='user'?userMessageId:messageId,...(sessionId?{sessionId}:{})}}:{}),
   }));
  });
- return {nodes,edges,addedNodeIds:fresh.map(node=>node.id)};
+ const freshIds=fresh.map(node=>node.id);
+ const freshSet=new Set(freshIds);
+ const positions=layout(nodes.filter(node=>!freshSet.has(node.id)),freshIds,edges);
+ freshIds.forEach((id,index)=>{nodes.find(node=>node.id===id)!.position=positions[index];});
+ return {nodes,edges,addedNodeIds:freshIds};
 }
