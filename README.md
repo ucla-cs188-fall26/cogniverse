@@ -5,6 +5,12 @@ Cogniverse is a local web prototype that turns conversations into a shared, edit
 Here is our logo:
 ![Logo](Cogniverse_Logo.png)
 
+## Project Website
+
+Explore the Cogniverse case study and design process here:
+
+[Cogniverse Project Website](http://localhost:5173/cogniverse/case-study.html)
+
 Follow the steps below to install the app and run a scenario. Demo mode requires no API key. OpenAI mode supports arbitrary questions.
 
 ## 1. Install the prerequisites

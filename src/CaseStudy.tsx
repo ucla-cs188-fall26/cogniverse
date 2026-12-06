@@ -5,7 +5,7 @@ const media = {
   prototypeA: './videos/Version-A.mov',
   prototypeB: './videos/Version-B.mov',
   prototypeC: './videos/Version-C.mov',
-  demo: './videos/demo.mp4',
+  demo: './videos/demo.mov',
   sketches: './images/sketches.jpg',
   storyboard: './images/storyboard.jpg'
 };
@@ -30,7 +30,11 @@ export default function CaseStudy() {
 
       <nav className="site-nav">
         <a href="#" className="nav-brand">
-          <span className="nav-symbol">✳</span>
+          <img
+            src="./images/cogniverse-logo.png"
+            alt="Cogniverse logo"
+            className="nav-logo"
+          />
           cogniverse<span>.</span>
         </a>
 
@@ -99,12 +103,13 @@ export default function CaseStudy() {
             <span>03</span> SKETCHES & STORYBOARDS
           </div>
 
-          <h2>Exploring ideas before prototyping.</h2>
+          <h2>Exploring how users organize and connect ideas.</h2>
 
           <p>
-            This section shows our initial sketches and
-            storyboards exploring how users could interact
-            with and manage connections in the knowledge graph.
+            We used sketches, storyboards, and paper prototypes
+            to explore how users naturally organize concepts,
+            group related information, and visualize relationships
+            within a knowledge graph.
           </p>
         </div>
 
@@ -119,8 +124,12 @@ export default function CaseStudy() {
               </div>
             </div>
             )}
-            <h3>Initial sketches</h3>
-            <p>Early explorations of the knowledge graph interface.</p>
+            <h3>Sketches & Paper Prototypes</h3>
+            <p>
+              We explored how users naturally arrange nodes and group
+              related concepts by giving them nodes belonging to three
+              separate topics and observing how they organized them.
+            </p>
           </div>
 
           <div>
@@ -134,7 +143,10 @@ export default function CaseStudy() {
             </div>
             )}
             <h3>Storyboards</h3>
-            <p>Visual exploration of the user’s interaction with the system.</p>
+            <p>
+              Visualizing how users interact with Cogniverse to explore
+              new topics and connect information across chat sessions.
+            </p>
           </div>
         </div>
       </section>
@@ -287,8 +299,12 @@ export default function CaseStudy() {
           <div className="finding-card"><span>GOAL 03</span><h3>Support verification</h3><p><strong>Design decision:</strong> Every concept keeps a link back to the message it came from.</p><p><strong>Alternative rejected:</strong> Show only an AI-written summary.</p><p><strong>Why:</strong> A summary alone is one more unverified AI claim. A “show in chat” link is intended to let users check the original message in one click.</p></div>
           <div className="finding-card"><span>GOAL 04</span><h3>Give users control</h3><p><strong>In the final system:</strong> We implemented Version A, allowing users to edit connections directly on the graph.</p><p><strong>Alternative rejected:</strong> Mandatory review queues and conversational editing.</p><p><strong>Why:</strong> Direct manipulation addresses the discoverability problem identified in our walkthroughs.</p></div>
         </div>
-        <div className="research-insight"><span>WHAT COULD BE IMPROVED?</span><p>As the graph grows, navigating it and locating connections between distant nodes may become difficult. We want the graph to grow both horizontally and vertically. Linking to an original chat message supports traceability, but does not independently verify the factual accuracy of an LLM output.</p></div>
-        {/* TODO: Confirm implementation status of goals 01–03 and describe any remaining gaps. */}
+        <div className="research-insight">
+          <span>WHAT COULD BE IMPROVED?</span>
+          <p>
+            Future iterations could give users more flexibility in shaping their knowledge graphs, allowing them to create, move, merge, and group nodes in addition to editing connections. This would give users greater control over how their knowledge is organized and allow the graph to better reflect their own mental models.
+          </p>
+        </div>
 
       </section>
 
@@ -301,8 +317,8 @@ export default function CaseStudy() {
           <h2>Seeing Cogniverse in action.</h2>
 
           <p>
-            A two-minute demonstration showing the core
-            scenario and how users interact with the
+            A demonstration showing our core usage
+            scenarios and how users interact with the
             knowledge graph.
           </p>
         </div>
@@ -321,20 +337,67 @@ export default function CaseStudy() {
           <h2>What worked, what didn't, and what comes next.</h2>
 
           <p>
-            Our usability testing helped identify areas
-            where the experience could be improved.
+            Across four cognitive walkthroughs, we identified recurring frustrations around graph interaction, navigation, and interface clarity that informed our design improvements and future iterations.
           </p>
         </div>
 
-        <div className="research-method">
-          <div><h3>Cognitive walkthrough 1</h3><ul><li>Struggled to delete a connection because it was hidden within a multi-button workflow.</li><li>Could not see the whole graph because nodes only grew vertically.</li><li>Tried typing while the LLM was generating because there was no clear indication that input was unavailable.</li></ul></div>
-          <div><h3>Cognitive walkthrough 2</h3><ul><li>Tried to interact with the conversation banner because its text looked like buttons.</li><li>Added a connection but could not see where it was added because the graph view was partial.</li><li>Clicked a connection multiple times before finding the delete option.</li></ul></div>
+        <div className="quotes-heading">
+          <h3>Key frustrations & usability issues</h3>
         </div>
-        <div className="quotes-heading"><h3>What we changed and what comes next</h3></div>
+
         <div className="finding-grid">
-          <div className="finding-card"><span>IMPLEMENTED</span><h3>More discoverable edge editing</h3><p>Version A replaces the hidden multi-button workflow with direct manipulation on the graph.</p></div>
-          <div className="finding-card"><span>PLANNED</span><h3>Improve graph navigation</h3><p>Allow the graph to grow both horizontally and vertically to make it easier to search and connect distant nodes.</p></div>
-          <div className="finding-card"><span>PLANNED</span><h3>Clarify interface states</h3><p>Remove excess wording and graphics, distinguish static banners from buttons, and clearly indicate when the LLM is generating a response.</p></div>
+          <div className="finding-card">
+            <span>01</span>
+            <h3>Unclear interaction patterns</h3>
+            <p>Users struggled to discover how to edit or delete connections, and some interface elements looked interactive when they weren't.</p>
+          </div>
+
+          <div className="finding-card">
+            <span>02</span>
+            <h3>Limited graph visibility</h3>
+            <p>Users couldn't easily see the full graph or locate newly created connections, making it difficult to understand how concepts related.</p>
+          </div>
+
+          <div className="finding-card">
+            <span>03</span>
+            <h3>Limited graph manipulation</h3>
+            <p>Users wanted more flexibility in interacting with and organizing the graph, rather than relying on predefined AI-generated structures.</p>
+          </div>
+
+          <div className="finding-card">
+            <span>04</span>
+            <h3>Unclear system feedback</h3>
+            <p>Users weren't always sure when the LLM was generating a response or when they could interact with the chat again.</p>
+          </div>
+        </div>
+        <div className="quotes-heading">
+          <h3>What we changed and what comes next</h3>
+        </div>
+
+        <div className="finding-grid">
+          <div className="finding-card">
+            <span>IMPLEMENTED</span>
+            <h3>More intuitive edge editing</h3>
+            <p>Introduced direct manipulation on the canvas, making it easier for users to discover and edit connections.</p>
+          </div>
+
+          <div className="finding-card">
+            <span>PLANNED</span>
+            <h3>More flexible graph creation</h3>
+            <p>Allow users to create, move, merge, and group nodes to organize knowledge in ways that reflect their own mental models.</p>
+          </div>
+
+          <div className="finding-card">
+            <span>PLANNED</span>
+            <h3>Improve graph navigation</h3>
+            <p>Support horizontal and vertical graph expansion, making it easier to explore larger graphs and locate connections.</p>
+          </div>
+
+          <div className="finding-card">
+            <span>PLANNED</span>
+            <h3>Clearer interface feedback</h3>
+            <p>Better distinguish interactive elements from static content and communicate when the LLM is generating a response.</p>
+          </div>
         </div>
         <div className="research-insight"><span>NEXT STEPS</span><p>Test the revised system with users to see whether they can locate, create, and delete connections more easily, and navigate larger graphs without losing context.</p></div>
         {/* TODO: Add final-system usability test findings if separate tests were conducted. */}
@@ -343,7 +406,11 @@ export default function CaseStudy() {
 
       <footer className="site-footer">
         <div className="nav-brand">
-          <span className="nav-symbol">✳</span>
+          <img
+            src="./images/cogniverse-logo.png"
+            alt="Cogniverse logo"
+            className="nav-logo"
+          />
           cogniverse<span>.</span>
         </div>
         <p>CONNECTED IDEAS. CLEARER THINKING.</p>
