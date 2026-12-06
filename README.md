@@ -2,6 +2,9 @@
 
 Cogniverse is a local web prototype that turns conversations into a shared, editable knowledge graph. Ask about cooking, coding, sports, or any other subject. Each main topic stores its full answer, and related topics can be connected across separate chats.
 
+Here is our logo:
+![Logo](Cogniverse_Logo.png)
+
 Follow the steps below to install the app and run a scenario. Demo mode requires no API key. OpenAI mode supports arbitrary questions.
 
 ## 1. Install the prerequisites
@@ -68,8 +71,7 @@ If that port is occupied, Vite may print a different port; use the address it pr
 
 ## 5. Enable live OpenAI responses
 
-1. Get an API key from the [OpenAI API keys dashboard](https://platform.openai.com/api-keys).
-2. If `.env.local` does not already exist, copy the template **once**. If you already have that file, edit it rather than overwriting it.
+1. If `.env.local` does not already exist, copy the template **once**. If you already have that file, edit it rather than overwriting it.
 
    macOS / Linux:
 
@@ -83,23 +85,23 @@ If that port is occupied, Vite may print a different port; use the address it pr
    Copy-Item .env.example .env.local
    ```
 
-3. Open `.env.local` in a text editor and set:
+2. Open `.env.local` in a text editor and set:
 
    ```env
-   VITE_OPENAI_API_KEY=your_openai_api_key_here
+   VITE_OPENAI_API_KEY=
    VITE_OPENAI_MODEL=gpt-4o-mini
    ```
 
    Replace `your_openai_api_key_here` with your actual key.
 
-4. Stop Vite with **Ctrl+C**, then restart it:
+3. Stop Vite with **Ctrl+C**, then restart it:
 
    ```bash
    npm run dev -- --host 127.0.0.1
    ```
 
-5. Reload the app and choose **OpenAI API** in the header.
-6. Ask any substantive question, or repeat the demo scenario with live responses. The model chooses topic names and relationships, so live results may vary from the canned demo.
+4. Reload the app and choose **OpenAI API** in the header.
+5. Ask any substantive question, or repeat the demo scenario with live responses. The model chooses topic names and relationships, so live results may vary from the canned demo.
 
 ## 7. Explore and edit the shared graph
 
