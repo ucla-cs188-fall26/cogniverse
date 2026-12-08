@@ -1,13 +1,15 @@
 import React from 'react';
-import './case-study.css';
+import './website.css';
+
+const base = import.meta.env.BASE_URL;
 
 const media = {
-  prototypeA: './videos/Version-A.mov',
-  prototypeB: './videos/Version-B.mov',
-  prototypeC: './videos/Version-C.mov',
-  demo: './videos/demo.mov',
-  sketches: './images/sketches.jpg',
-  storyboard: './images/storyboard.jpg'
+  prototypeA: `${base}videos/Version-A.mov`,
+  prototypeB: `${base}videos/Version-B.mov`,
+  prototypeC: `${base}videos/Version-C.mov`,
+  demo: `${base}videos/demo.mov`,
+  sketches: `${base}images/sketches.jpg`,
+  storyboard: `${base}images/storyboard.jpg`
 };
 
 function VideoEmbed({ src, title }: { src: string; title: string }) {
@@ -24,14 +26,14 @@ function VideoEmbed({ src, title }: { src: string; title: string }) {
   );
 }
 
-export default function CaseStudy() {
+export default function Website() {
   return (
     <div className="case-study">
 
       <nav className="site-nav">
         <a href="#" className="nav-brand">
           <img
-            src="./images/cogniverse-logo.png"
+            src={`${import.meta.env.BASE_URL}images/cogniverse-logo.png`}
             alt="Cogniverse logo"
             className="nav-logo"
           />
@@ -407,7 +409,7 @@ export default function CaseStudy() {
       <footer className="site-footer">
         <div className="nav-brand">
           <img
-            src="./images/cogniverse-logo.png"
+            src={`${import.meta.env.BASE_URL}images/cogniverse-logo.png`}
             alt="Cogniverse logo"
             className="nav-logo"
           />

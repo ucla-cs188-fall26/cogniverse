@@ -7,9 +7,9 @@ Here is our logo:
 
 ## Project Website
 
-Explore the Cogniverse case study and design process here:
+Explore the Cogniverse website and design process here:
 
-[Cogniverse Project Website](http://localhost:5173/cogniverse/case-study.html)
+[Cogniverse Project Website](http://localhost:5173/cogniverse/website.html)
 
 Follow the steps below to install the app and run a scenario. Demo mode requires no API key. OpenAI mode supports arbitrary questions.
 
