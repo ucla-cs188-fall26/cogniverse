@@ -9,7 +9,7 @@ Here is our logo:
 
 Explore the Cogniverse website and design process here:
 
-[Cogniverse Project Website](http://localhost:5173/cogniverse/website.html)
+[Cogniverse Project Website](https://ucla-cs188-fall26.github.io/cogniverse/website.html)
 
 Follow the steps below to install the app and run a scenario. Demo mode requires no API key. OpenAI mode supports arbitrary questions.
 
