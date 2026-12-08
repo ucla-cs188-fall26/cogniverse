@@ -11,7 +11,7 @@ Explore the Cogniverse website and design process here:
 
 [Cogniverse Project Website](https://ucla-cs188-fall26.github.io/cogniverse/website.html)
 
-Follow the steps below to install the app and run a scenario. Demo mode requires no API key. OpenAI mode supports arbitrary questions.
+Follow the steps below to install the app and run a scenario. The API key is in core assignment 4, part B3.
 
 ## 1. Install the prerequisites
 
