@@ -276,7 +276,6 @@ export default function Website() {
             We chose Version A and built it into our system. Deleting a connection takes one hover and one click instead of a hidden multi-button workflow. Version B required extra manual approval steps, while Version C required users to type concept names and introduced the risk of hallucinations.
           </p>
           <p>Comparing the versions taught us that the immediate problem was finding the controls rather than how much the user trusts the AI output. Reducing the number of steps made direct manipulation the best fit for this task.</p>
-          {/* TODO: Add actual observations and comments from at least two prototype reviewers. */}
         </div>
       </section>
 
@@ -391,8 +390,8 @@ export default function Website() {
 
           <div className="finding-card">
             <span>PLANNED</span>
-            <h3>Improve graph navigation</h3>
-            <p>Support horizontal and vertical graph expansion, making it easier to explore larger graphs and locate connections.</p>
+            <h3>Smarter connections</h3>
+            <p>Improve the algorithm for identifying semantically similar topics across users' chat sessions, allowing Cogniverse to recognize more nuanced relationships and automatically suggest relevant connections in the knowledge graph.</p>
           </div>
 
           <div className="finding-card">
@@ -402,7 +401,6 @@ export default function Website() {
           </div>
         </div>
         <div className="research-insight"><span>NEXT STEPS</span><p>Test the revised system with users to see whether they can locate, create, and delete connections more easily, and navigate larger graphs without losing context.</p></div>
-        {/* TODO: Add final-system usability test findings if separate tests were conducted. */}
 
       </section>
 
